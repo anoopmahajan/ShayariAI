@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+shayariai_index/
+*.db
+*.log
+*.xlsx

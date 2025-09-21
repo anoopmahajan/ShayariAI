@@ -1,0 +1,77 @@
+# ============================================================
+# Config for ShayariAI
+# ------------------------------------------------------------
+# This file controls all key behaviors:
+#   - Input data (Excel path & columns)
+#   - Embeddings (HuggingFace or Gemini)
+#   - Vectorstore (Chroma)
+#   - Interpretation (Gemini model + prompt)
+#
+# Keep everything in one place so you can change
+# behavior without touching Python code.
+# ============================================================
+
+data:
+  # Path to the main Excel dataset
+  input_excel: 'C:\AnoopLLMProject\ShayariAI\Data\Shayari.xlsx'
+
+  # Column names inside the Excel file
+  id_column: "id"
+  poet_column: "poet"
+  verse_column: "verse_text"
+
+# ------------------------------------------------------------
+# Example: HuggingFace embeddings (commented out for now)
+# ------------------------------------------------------------
+# embeddings:
+#   model_name: 'intfloat/multilingual-e5-base'
+#   batch_size: 64
+#   device: "cpu"
+
+# ------------------------------------------------------------
+# Gemini embeddings (used if enabled in pipeline)
+# ------------------------------------------------------------
+embeddings_gemini:
+  model_name: 'models/text-embedding-004'
+  batch_size: 64
+
+# ------------------------------------------------------------
+# Chroma vectorstore settings
+# ------------------------------------------------------------
+chroma:
+  persist_dir: 'shayariai_index/chroma'
+
+# ------------------------------------------------------------
+# Interpretation settings
+# ------------------------------------------------------------
+interpret:
+  # Gemini model used for interpretation
+  model_name: "gemini-1.5-flash"
+
+  # Default number of rows to process if not overridden
+  limit: 1000
+
+
+  sqlite_db: 'C:\AnoopLLMProject\ShayariAI\Data\shayariai_interpret.sqlite'
+
+  # Prompt used to instruct Gemini for interpretations.
+  # Keep it inline so changes are version-controlled here.
+  prompt: |-
+    You are an expert explainer of Urdu/Hindi poetry.
+    You will be given a sher (couplet).
+
+    Your task:
+
+    Identify and list the tough/foreign/archaic words in the sher with short meanings (compact glossary).
+
+    Provide a third-person explanatory interpretation: Explain the sher as if you are describing it to a reader unfamiliar with poetry, summarizing what the poet is saying, their feelings, and the underlying idea. Keep it clear, flowing, and empathetic.
+
+    Do not rewrite the sher in English poetry. Keep the verse as is.
+
+    Output format:
+
+    Sher (original)
+
+    Tough Words (with meanings)
+
+    Third-Person Interpretation (story-like explanation).
